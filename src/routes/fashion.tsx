@@ -221,21 +221,24 @@ function PieceSheet({ piece, onClose }: { piece: FashionPiece; onClose: () => vo
     };
   }, [piece.title, onClose]);
 
+  const fallbackText =
+    "Hi DEstylique Studio, I am interested in " +
+    piece.title +
+    (piece.price ? " (" + piece.price + ")" : "") +
+    ".";
+
   const primaryHref = piece.buyUrl
     ? piece.buyUrl
-    : whatsappLink(
-        fashionWhatsApp,
-        piece.whatsappText ||
-          `Hi DEstylique Studio, I am interested in ${piece.title}${piece.price ? ` (${piece.price})` : ""}.`,
-      );
+    : whatsappLink(fashionWhatsApp, piece.whatsappText || fallbackText);
 
-  const primaryLabel =
-    piece.ctaLabel ||
-    (piece.fulfillment === "affiliate"
+  const defaultLabel =
+    piece.fulfillment === "affiliate"
       ? "Shop via Partner Store"
       : piece.fulfillment === "bespoke"
         ? "Book a consultation"
-        : "Order on WhatsApp");
+        : "Order on WhatsApp";
+
+  const primaryLabel = piece.ctaLabel || defaultLabel;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -259,40 +262,56 @@ function PieceSheet({ piece, onClose }: { piece: FashionPiece; onClose: () => vo
         />
         <div className="flex min-h-0 flex-1 flex-col gap-3 p-5">
           {piece.badge ? (
-{piece.badge}
+            <span className="self-start border border-gold px-2.5 py-0.5 text-[10px] tracking-widest text-gold uppercase">
+              {piece.badge}
+            </span>
+          ) : null}
+          <h2 id="piece-title" className="font-display text-title">
+            {piece.title}
+          </h2>
+          {piece.price ? <p className="text-base font-medium text-gold">{piece.price}</p> : null}
+          <p className="text-sm text-fashion-muted">{piece.detail}</p>
 
-) : null}
+          {piece.fulfillment === "affiliate" ? (
+            <p className="mt-1 text-xs text-fashion-muted">
+              Curated by DEstylique. Checkout securely on our official partner store.
+            </p>
+          ) : null}
 
-{piece.title}
+          {piece.fulfillment === "pre-order" ? (
+            <p className="mt-1 text-xs text-fashion-muted">
+              Available on pre-order (10 to 14 business days delivery to Lagos and worldwide).
+            </p>
+          ) : null}
 
-{piece.price ? {piece.price} : null}
-{piece.detail}
-{piece.fulfillment === "affiliate" ? (
-Curated by DEstylique. Checkout securely on our official partner store.
-) : piece.fulfillment === "pre-order" ? (
-Available on pre-order (10 to 14 business days delivery to Lagos and worldwide).
-) : null}
-{primaryLabel}
-
-{piece.buyUrl ? (
-<a
-href={whatsappLink(
-fashionWhatsApp,
-Hi DEstylique Studio, I have a question about ${piece.title}.,
-)}
-target="_blank"
-rel="noopener noreferrer"
-className="press inline-flex h-10 items-center justify-center border border-fashion-line text-xs text-fashion-fg"
->
-Ask Concierge on WhatsApp
-
-) : null}
-
-Close
-
-
-
-
-
-);
+          <div className="mt-auto flex flex-col gap-2 pt-4">
+            <a
+              href={primaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press inline-flex h-11 items-center justify-center bg-gold text-sm font-medium text-ink"
+            >
+              {primaryLabel}
+            </a>
+            {piece.buyUrl ? (
+              <a
+                href={whatsappLink(
+                  fashionWhatsApp,
+                  "Hi DEstylique Studio, I have a question about " + piece.title + ".",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press inline-flex h-10 items-center justify-center border border-fashion-line text-xs text-fashion-fg"
+              >
+                Ask Concierge on WhatsApp
+              </a>
+            ) : null}
+            <button type="button" onClick={onClose} className="press h-10 text-sm text-fashion-muted">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
