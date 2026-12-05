@@ -462,7 +462,21 @@ export const saleListings: SaleListing[] = [
 ];
 
 export const rentListings: RentListing[] = [
-  {
+    {
+    id: "banana-island-5bed-lease",
+    name: "5-Bedroom Detached House — Banana Island",
+    propertyType: "Houses",
+    subtype: "Detached Duplex",
+    city: "Lagos",
+    area: "Ikoyi",
+    street: "Banana Island",
+    stay: "rent",
+    price: "₦200,000,000 / year",
+    spec: "5 Bed | 2-Room BQ | Pool & Gym (2 Yrs Min | 10% Agency/Legal/Caution)",
+    images: shotSet(4),
+    alt: "Luxury 5-bedroom detached house for lease in Banana Island, Ikoyi",
+  },
+{
     id: "maitama-wing",
     name: "Maitama Wing",
     propertyType: "Houses",
