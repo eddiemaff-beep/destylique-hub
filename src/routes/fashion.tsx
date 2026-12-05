@@ -1,3 +1,4 @@
+```tsx
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ContactGrid, DivisionHeader, SiteFooter } from "@/components/site/chrome";
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/fashion")({
       {
         name: "description",
         content:
-          "DEstylique Fashion Studio: bespoke men's tailoring, luxury women's couture, and ready-to-wear.",
+          "DEstylique Fashion Studio: bespoke tailoring, luxury couture, ready-to-wear, eyewear, and curated global accessories.",
       },
     ],
   }),
@@ -30,15 +31,22 @@ export const Route = createFileRoute("/fashion")({
 
 function FashionPage() {
   const [open, setOpen] = useState<FashionPiece | null>(null);
+  const [activeTab, setActiveTab] = useState<string>("all");
+
+  const visibleCollections =
+    activeTab === "all"
+      ? fashionCollections
+      : fashionCollections.filter((c) => c.id === activeTab);
 
   return (
     <main className="min-h-svh bg-fashion-bg text-fashion-fg">
       <DivisionHeader
         division="fashion"
         links={[
+          { href: "#accessories", label: "Eyewear & Acc." },
+          { href: "#ready", label: "Ready-to-wear" },
           { href: "#tailoring", label: "Tailoring" },
           { href: "#couture", label: "Couture" },
-          { href: "#ready", label: "Ready-to-wear" },
           { href: "#consultation", label: "Consultation" },
         ]}
         siblingTo="/realestate"
@@ -47,19 +55,29 @@ function FashionPage() {
 
       <section className="mx-auto grid max-w-6xl items-end gap-10 px-5 py-12 md:grid-cols-12 md:px-6 md:py-20">
         <div className="md:col-span-5">
-          <p className="text-xs tracking-widest text-fashion-muted uppercase">DEstylique Fashion Studio</p>
+          <p className="text-xs tracking-widest text-fashion-muted uppercase">
+            DEstylique Fashion Studio
+          </p>
           <h1 className="mt-4 font-display text-display">{fashionHeadline}</h1>
           <p className="mt-6 max-w-md text-lead text-fashion-muted">
-            Bespoke tailoring, couture, and a short ready-to-wear edit. Appointments are taken on WhatsApp.
+            Bespoke tailoring, couture, ready-to-wear, and curated eyewear &amp; accessories—available in Lagos and worldwide.
           </p>
-          <a
-            href={consultHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="press mt-8 inline-flex h-11 items-center border border-gold px-5 text-sm text-gold"
-          >
-            Book a consultation
-          </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#accessories"
+              className="press inline-flex h-11 items-center bg-gold px-5 text-sm font-medium text-ink"
+            >
+              Shop Edit
+            </a>
+            <a
+              href={consultHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press inline-flex h-11 items-center border border-gold px-5 text-sm text-gold"
+            >
+              Book a consultation
+            </a>
+          </div>
         </div>
         <div className="overflow-hidden md:col-span-7">
           <img
@@ -71,17 +89,38 @@ function FashionPage() {
       </section>
 
       <section className="border-y border-fashion-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-3 md:px-6">
-          {fashionCollections.map((collection) => (
-            <a key={collection.id} href={`#${collection.id}`}>
-              <h2 className="font-display text-2xl">{collection.title}</h2>
-              <p className="mt-3 text-sm text-fashion-muted">{collection.text}</p>
-            </a>
-          ))}
+        <div className="mx-auto max-w-6xl px-5 py-6 md:px-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab("all")}
+              className={`press px-4 py-2 text-xs tracking-wider uppercase transition ${
+                activeTab === "all"
+                  ? "bg-gold font-medium text-ink"
+                  : "border border-fashion-line text-fashion-muted hover:border-gold hover:text-fashion-fg"
+              }`}
+            >
+              All Edits
+            </button>
+            {fashionCollections.map((collection) => (
+              <button
+                key={collection.id}
+                type="button"
+                onClick={() => setActiveTab(collection.id)}
+                className={`press px-4 py-2 text-xs tracking-wider uppercase transition ${
+                  activeTab === collection.id
+                    ? "bg-gold font-medium text-ink"
+                    : "border border-fashion-line text-fashion-muted hover:border-gold hover:text-fashion-fg"
+                }`}
+              >
+                {collection.title}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {fashionCollections.map((collection) => (
+      {visibleCollections.map((collection) => (
         <section
           key={collection.id}
           id={collection.id}
@@ -89,11 +128,14 @@ function FashionPage() {
         >
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-6 md:py-24">
             <p className="text-xs tracking-widest text-fashion-muted uppercase">Collection</p>
-            <h2 className="mt-3 font-display text-title">{collection.title}</h2>
-            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
+            <div className="mt-3 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <h2 className="font-display text-title">{collection.title}</h2>
+              <p className="max-w-md text-sm text-fashion-muted">{collection.text}</p>
+            </div>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-3">
               {collection.pieces.map((piece) => (
                 <li key={`${collection.id}-${piece.title}`}>
-                  <article className="relative">
+                  <article className="relative overflow-hidden border border-fashion-line">
                     <PhotoSlider
                       images={piece.images}
                       alt={piece.alt}
@@ -101,14 +143,26 @@ function FashionPage() {
                       marks="top"
                       frameClass="aspect-[3/4] w-full object-cover object-top"
                     />
+                    {piece.badge ? (
+                      <span className="pointer-events-none absolute top-3 left-3 bg-ink/80 px-2.5 py-1 text-[10px] tracking-widest text-gold uppercase backdrop-blur-xs">
+                        {piece.badge}
+                      </span>
+                    ) : null}
                     <span className="scrim-fashion pointer-events-none absolute inset-0" />
                     <button
                       type="button"
                       onClick={() => setOpen(piece)}
                       className="absolute inset-x-0 bottom-0 p-4 text-left"
                     >
-                      <span className="block font-display text-3xl">{piece.title}</span>
-                      <span className="mt-1 block text-sm text-fashion-muted">{piece.detail}</span>
+                      <span className="block font-display text-2xl">{piece.title}</span>
+                      {piece.price ? (
+                        <span className="mt-1 block text-xs font-medium tracking-wider text-gold uppercase">
+                          {piece.price}
+                        </span>
+                      ) : null}
+                      <span className="mt-1 block text-xs text-fashion-muted line-clamp-1">
+                        {piece.detail}
+                      </span>
                     </button>
                   </article>
                 </li>
@@ -124,7 +178,8 @@ function FashionPage() {
             <p className="text-xs tracking-widest text-fashion-muted uppercase">Consultation</p>
             <h2 className="mt-3 font-display text-title">Book the atelier.</h2>
             <p className="mt-4 text-fashion-muted">
-              Styling and fittings are arranged directly with the studio on WhatsApp, {fashionContact.phone}.
+              Bespoke fittings, bulk styling, and personal shopping are arranged directly on WhatsApp,{" "}
+              {fashionContact.phone}.
             </p>
           </div>
           <div className="flex items-end md:col-span-7">
@@ -169,9 +224,30 @@ function PieceSheet({ piece, onClose }: { piece: FashionPiece; onClose: () => vo
     };
   }, [piece.title, onClose]);
 
+  const primaryHref = piece.buyUrl
+    ? piece.buyUrl
+    : whatsappLink(
+        fashionWhatsApp,
+        piece.whatsappText ||
+          `Hi DEstylique Studio, I am interested in ${piece.title}${piece.price ? ` (${piece.price})` : ""}.`,
+      );
+
+  const primaryLabel =
+    piece.ctaLabel ||
+    (piece.fulfillment === "affiliate"
+      ? "Shop via Partner Store"
+      : piece.fulfillment === "bespoke"
+        ? "Book a consultation"
+        : "Order on WhatsApp");
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <button type="button" className="absolute inset-0 bg-ink/70" aria-label="Close look" onClick={onClose} />
+      <button
+        type="button"
+        className="absolute inset-0 bg-ink/70"
+        aria-label="Close look"
+        onClick={onClose}
+      />
       <div
         role="dialog"
         aria-modal="true"
@@ -180,30 +256,49 @@ function PieceSheet({ piece, onClose }: { piece: FashionPiece; onClose: () => vo
       >
         <PhotoSlider
           images={piece.images}
-          alt={piece.alt}
-          tone="fashion"
-          frameClass="h-[42vh] w-full object-cover object-top"
-        />
-        <div className="flex min-h-0 flex-1 flex-col gap-3 p-5">
-          <h2 id="piece-title" className="font-display text-title">
-            {piece.title}
-          </h2>
-          <p className="text-sm text-gold">{piece.detail}</p>
-          <div className="mt-auto flex flex-col gap-2 pt-4">
-            <a
-              href={consultHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="press inline-flex h-11 items-center justify-center bg-gold text-sm font-medium text-ink"
-            >
-              Book a consultation
-            </a>
-            <button type="button" onClick={onClose} className="press h-11 text-sm text-fashion-muted">
-              Close
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+alt={piece.alt}
+tone="fashion"
+frameClass="h-[42vh] w-full object-cover object-top"
+/>
+
+{piece.badge ? (
+
+{piece.badge}
+
+) : null}
+
+{piece.title}
+
+{piece.price ? (
+{piece.price}
+) : null}
+{piece.detail}
+{piece.fulfillment === "affiliate" ? (
+Curated by DEstylique. You will complete checkout securely on our official partner store.
+) : piece.fulfillment === "pre-order" ? (
+Available on pre-order (10–14 business days delivery to Lagos & worldwide).
+) : null}
+{primaryLabel}
+
+{piece.buyUrl ? (
+<a
+href={whatsappLink(
+fashionWhatsApp,
+Hi DEstylique Studio, I have a question about ${piece.title}.,
+)}
+target="_blank"
+rel="noopener noreferrer"
+className="press inline-flex h-10 items-center justify-center border border-fashion-line text-xs text-fashion-fg"
+>
+Ask Concierge on WhatsApp
+
+) : null}
+
+Close
+
+
+
+
+
+);
 }
