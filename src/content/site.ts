@@ -296,7 +296,6 @@ export const estateServices = [
   },
   {
     title: "Project management",
-Use code with caution.
 text: "Commercial and residential programmes reported so an owner can read them once a month.",
 },
 {
