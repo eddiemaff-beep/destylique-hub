@@ -1,3 +1,4 @@
+```tsx
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ContactGrid, DivisionHeader, SiteFooter } from "@/components/site/chrome";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/fashion")({
 
 function FashionPage() {
   const [open, setOpen] = useState<FashionPiece | null>(null);
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState<string>("all");
 
   const visibleCollections =
     activeTab === "all"
@@ -59,7 +60,7 @@ function FashionPage() {
           </p>
           <h1 className="mt-4 font-display text-display">{fashionHeadline}</h1>
           <p className="mt-6 max-w-md text-lead text-fashion-muted">
-            Bespoke tailoring, couture, ready-to-wear, and curated eyewear and accessories in Lagos and worldwide.
+            Bespoke tailoring, couture, ready-to-wear, and curated eyewear &amp; accessories—available in Lagos and worldwide.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
@@ -93,11 +94,11 @@ function FashionPage() {
             <button
               type="button"
               onClick={() => setActiveTab("all")}
-              className={
+              className={`press px-4 py-2 text-xs tracking-wider uppercase transition ${
                 activeTab === "all"
-                  ? "press bg-gold px-4 py-2 text-xs font-medium tracking-wider text-ink uppercase"
-                  : "press border border-fashion-line px-4 py-2 text-xs tracking-wider text-fashion-muted uppercase"
-              }
+                  ? "bg-gold font-medium text-ink"
+                  : "border border-fashion-line text-fashion-muted hover:border-gold hover:text-fashion-fg"
+              }`}
             >
               All Edits
             </button>
@@ -106,11 +107,11 @@ function FashionPage() {
                 key={collection.id}
                 type="button"
                 onClick={() => setActiveTab(collection.id)}
-                className={
+                className={`press px-4 py-2 text-xs tracking-wider uppercase transition ${
                   activeTab === collection.id
-                    ? "press bg-gold px-4 py-2 text-xs font-medium tracking-wider text-ink uppercase"
-                    : "press border border-fashion-line px-4 py-2 text-xs tracking-wider text-fashion-muted uppercase"
-                }
+                    ? "bg-gold font-medium text-ink"
+                    : "border border-fashion-line text-fashion-muted hover:border-gold hover:text-fashion-fg"
+                }`}
               >
                 {collection.title}
               </button>
@@ -143,7 +144,7 @@ function FashionPage() {
                       frameClass="aspect-[3/4] w-full object-cover object-top"
                     />
                     {piece.badge ? (
-                      <span className="pointer-events-none absolute top-3 left-3 bg-ink/80 px-2.5 py-1 text-[10px] tracking-widest text-gold uppercase">
+                      <span className="pointer-events-none absolute top-3 left-3 bg-ink/80 px-2.5 py-1 text-[10px] tracking-widest text-gold uppercase backdrop-blur-xs">
                         {piece.badge}
                       </span>
                     ) : null}
@@ -159,7 +160,9 @@ function FashionPage() {
                           {piece.price}
                         </span>
                       ) : null}
-                      <span className="mt-1 block text-xs text-fashion-muted">{piece.detail}</span>
+                      <span className="mt-1 block text-xs text-fashion-muted line-clamp-1">
+                        {piece.detail}
+                      </span>
                     </button>
                   </article>
                 </li>
@@ -253,23 +256,33 @@ function PieceSheet({ piece, onClose }: { piece: FashionPiece; onClose: () => vo
       >
         <PhotoSlider
           images={piece.images}
-          alt={piece.alt}
-          tone="fashion"
-          frameClass="h-[42vh] w-full object-cover object-top"
-        />
-        <div className="flex min-h-0 flex-1 flex-col gap-3 p-5">
-          {piece.badge ? ({piece.badge}
+
+
+alt={piece.alt}
+tone="fashion"
+frameClass="h-[42vh] w-full object-cover object-top"
+/>
+
+{piece.badge ? (
+
+{piece.badge}
 
 ) : null}
 
 {piece.title}
 
-{piece.price ? {piece.price} : null}
+{piece.price ? (
+
+{piece.price}
+) : null}
+
 {piece.detail}
 {piece.fulfillment === "affiliate" ? (
-Curated by DEstylique. Checkout securely on our official partner store.
+
+Curated by DEstylique. You will complete checkout securely on our official partner store.
 ) : piece.fulfillment === "pre-order" ? (
-Available on pre-order (10 to 14 business days delivery to Lagos and worldwide).
+
+Available on pre-order (10–14 business days delivery to Lagos & worldwide).
 ) : null}
 {primaryLabel}
 
