@@ -70,6 +70,8 @@ export const lagosAreas = [
   "Victoria Island (VI)",
   "Ikoyi",
   "Lekki",
+  "Ajah",
+  "Amuwo Odofin",
   "Yaba",
   "Ikeja",
   "Ojo",
