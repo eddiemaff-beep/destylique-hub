@@ -25,7 +25,7 @@ export const fashionContact = {
   email: "studio@destylique.com.ng",
   phone: "+234 708 999 0259",
   phoneHref: whatsappLink(fashionWhatsApp, fashionConsultText),
-  address: "14 Adeola Odeku Street, Victoria Island, Lagos",
+  address: "Adeola Odeku Street, Victoria Island, Lagos",
   hours: "Tuesday to Saturday, by appointment",
 };
 
