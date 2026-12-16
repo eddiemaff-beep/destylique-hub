@@ -36,7 +36,7 @@ export const estateContact = {
     estateWhatsApp,
     "Hi DEstylique Homes, I would like to speak with the practice.",
   ),
-  address: "14 Adeola Odeku Street, Victoria Island, Lagos",
+  address: "Adeola Odeku Street, Victoria Island, Lagos",
   hours: "Monday to Friday, 9:00–17:00",
 };
 
